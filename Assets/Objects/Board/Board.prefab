@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3270840704885499956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3270840704885499957}
+  - component: {fileID: 3270840704885499958}
+  m_Layer: 0
+  m_Name: Board
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3270840704885499957
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3270840704885499956}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3270840704885499958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3270840704885499956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfca32741ae30d94d897f0e3d3f05e2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  width: 9
+  height: 7
+  tilePrefab: {fileID: 5548006444114132444, guid: 248f28f669d6af345a73b0dfecb276fe, type: 3}
+  tiles:
+  - {fileID: 1986453513724908881, guid: e264a655590a06a4b8667302b4566eb3, type: 3}
+  - {fileID: 1986453513724908881, guid: add189204a56b1e4f8de462c46d7545b, type: 3}
+  - {fileID: 1986453513724908881, guid: d2616fba07f3579488adc217fca05f58, type: 3}
+  - {fileID: 1986453513724908881, guid: 8e4a11a48d3ebd94b87fe7aa02e26a72, type: 3}
+  - {fileID: 1986453513724908881, guid: d572083c9e81c4b4e978776848aed166, type: 3}
+  - {fileID: 1986453513724908881, guid: 5af63ddf4b098db428247792ed37f46b, type: 3}
+  - {fileID: 1986453513724908881, guid: 54d7157eebb20ba46bd0416d2a7c81f1, type: 3}
+  - {fileID: 1986453513724908881, guid: c7e7b01cc3e3ab64aa39bd3748e83cdc, type: 3}
+  - {fileID: 1986453513724908881, guid: 0d88b4264671ea146acae4900c63538f, type: 3}
