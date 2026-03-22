@@ -4,16 +4,17 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    public int maxActions; // change to action>>>>>
-    public int remainingActions;
 
-    public List<GameObject> tiles;
-    public List<GameObject> powerTiles;
+    public List<Tile> tiles;
+    public List<Tile> powerTiles;
     public List<GameObject> relics;
+
+    public Board board;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        board = FindObjectOfType<Board>();
     }
 
     // Update is called once per frame

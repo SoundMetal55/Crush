@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Attack : Action
 {
@@ -40,6 +41,29 @@ public class Attack : Action
         {
             targets.Add(selector.targettedObject);
         }
+    }
+
+    //public override void UpdateIntentDisplay()
+    //{
+    //    UpdateIntentText();
+    //}
+    public override void UpdateIntentText()
+    {
+        intentText.GetComponent<TMP_Text>().text = damage.ToString() + "x" + numberOfAttacks.ToString();
+        /*
+        if (numberOfAttacks > 1)
+        {
+            intentText.GetComponent<TMP_Text>().text = damage.ToString() + "x" + numberOfAttacks.ToString();
+        }
+        else if (numberOfAttacks == 1)
+        {
+            intentText.GetComponent<TMP_Text>().text = damage.ToString();
+        }
+        else
+        {
+            intentText.GetComponent<TMP_Text>().text = "";
+        }
+        */
     }
 
     public void AttackTarget(GameObject target, float damage, int damageType)

@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Enemy : MonoBehaviour
 {
     public CombatSystem cs;
     public GameObject actionsContainer;
+    public GameObject intentDisplayContainer;
 
     public int actionPoints;
     public int actionPointsMax;
@@ -16,13 +18,26 @@ public class Enemy : MonoBehaviour
 
     [field: SerializeField]
     public List<Action> actions;
-    public List<Action> orderedActions;
+    
     public List<Action> intendedActions;
     public bool performingIntendedAction;
     public Health health;
 
-    // Start is called before the first frame update
-    void Awake()
+    public float initiative;
+
+    public void OnEnable()
+    {
+        EventSystem.onEnemyRoundEnded += UpdateIntentDisplay;
+    }
+
+    public void OnDisable()
+    {
+        EventSystem.onEnemyRoundEnded -= UpdateIntentDisplay;
+    }
+
+
+            // Start is called before the first frame update
+            void Awake()
     {
         InitializeEnemy();
     }
@@ -34,11 +49,15 @@ public class Enemy : MonoBehaviour
         actionPoints = actionPointsMax;
         UpdateAvailableActions();
         RefreshActionPoints();
+
+        intentDisplayContainer = gameObject.transform.Find("Canvas").transform.Find("intentDisplayContainer").gameObject;
+        
     }
 
     public void UpdateAvailableActions()
     {
         actionsContainer = gameObject.transform.Find("actionsContainer").gameObject;
+        
         List<Action> temp = new List<Action>(actionsContainer.GetComponents<Action>());
         foreach (Action a in temp)
         {
@@ -65,11 +84,47 @@ public class Enemy : MonoBehaviour
 
         DeclareIntent();
 
+        UpdateInitiative();
+
         RefreshActionPoints();
 
         EndTurn();
 
         yield return null;
+    }
+
+    public void ClearIntentDisplay()
+    {
+        for (int i = 0; i < actions.Count; i++)
+        {
+            actions[i].DisableIntentDisplay();
+        }
+    }
+
+    public void UpdateIntentDisplay()
+    {
+        ClearIntentDisplay();
+
+        for (int i = 0; i < intendedActions.Count; i++)
+        {
+            intendedActions[i].EnableIntentDisplay();
+        }
+
+        float offsetY = 0f;
+        float offsetX = 0f;
+
+        for (int i = 0; i < intendedActions.Count; i++)
+        {
+            Debug.Log(intendedActions.Count);
+            offsetY = ((this.GetComponent<MeshFilter>().mesh.bounds.size.y / 2f) + intendedActions[i].intentDisplay.GetComponent<MeshFilter>().sharedMesh.bounds.size.y / 2f) * -1f;
+            intendedActions[i].EnableIntentDisplay();
+            intendedActions[i].intentDisplay.transform.parent = intentDisplayContainer.transform;
+            intendedActions[i].intentDisplay.transform.position = new Vector3(this.transform.position.x + offsetX, this.transform.position.y + offsetY, 0f);
+            intendedActions[i].intentText.transform.position = Camera.main.WorldToScreenPoint(actions[i].intentDisplay.transform.position);
+            
+            offsetX += intendedActions[i].intentDisplay.transform.localScale.x;
+            intendedActions[i].UpdateIntentDisplay();
+        }
     }
 
     public IEnumerator UseIntendedActions()
@@ -82,13 +137,29 @@ public class Enemy : MonoBehaviour
             }
             else
             {
+                //intendedActions[0].intended = false;
+                //UpdateIntentDisplay();
                 performingIntendedAction = true;
                 StartCoroutine(intendedActions[0].PerformAction());
+                //UpdateIntentDisplay();
             }
         }
 
         takingTurn = false;
         yield return null;
+    }
+
+    // enemy innitiative is currently equal to highest prepared ability usage
+    public void UpdateInitiative()
+    {
+        initiative = 0f;
+        for (int i = 0; i < intendedActions.Count; i++)
+        {
+            if (intendedActions[i].initiative > initiative)
+            {
+                initiative = intendedActions[i].initiative;
+            }
+        }
     }
 
     public void EndTurn()
@@ -103,6 +174,63 @@ public class Enemy : MonoBehaviour
     //remove actins points upon intending an action
     public void DeclareIntent()
     {
+        intendedActions.Clear();
+
+        // abilities are sorted by their initiative. those with higher initiative will be included in the enemy's intent first.
+        List<Action> orderedActions = new List<Action>();
+        for (int i = 0; i < actions.Count; i++)
+        {
+            actions[i].UpdateActionInitiative();
+            for (int j = 0; j < orderedActions.Count; j++)
+            {
+                if (actions[i].initiative > orderedActions[j].initiative)
+                {
+                    orderedActions.Insert(j, actions[i]);
+                    break;
+                }
+            }
+            if (orderedActions.Count <= i)
+            {
+                orderedActions.Add(actions[i]);
+            }
+        }
+
+        // intended actions need to be cut down based on available actions
+        for (int i = 0; i < orderedActions.Count; i++)
+        {
+            
+            if (actionPoints - orderedActions[i].actionPointCost < 0)
+            {
+                
+            }
+            else
+            {
+                actionPoints = actionPoints - orderedActions[i].actionPointCost;
+                intendedActions.Add(orderedActions[i]);
+            }
+            
+        }
+
+        // intent is sorted by ability speed which determines the order intended abilities are used in
+        orderedActions.Clear();
+
+        for (int i = 0; i < intendedActions.Count; i++)
+        {
+            for (int j = 0; j < orderedActions.Count; j++)
+            {
+                if (intendedActions[i].speed > orderedActions[j].speed)
+                {
+                    orderedActions.Insert(j, intendedActions[i]);
+                    break;
+                }
+            }
+            if (orderedActions.Count <= i)
+            {
+                orderedActions.Add(intendedActions[i]);
+            }
+        }
+
+        intendedActions = new List<Action>(orderedActions);
 
         /*
         intendedActions.Clear();
@@ -136,12 +264,12 @@ public class Enemy : MonoBehaviour
             }
         }
         */
-
+        /*
         for (int i = 0; i < actions.Count; i++)
-        {
-            intendedActions.Add(actions[i]);
-        }
-        Debug.Log(this.transform.name + " has declared intent.");
+    {
+        //intendedActions.Add(actions[i]);
+    }
+        */
     }
 
     // Update is called once per frame

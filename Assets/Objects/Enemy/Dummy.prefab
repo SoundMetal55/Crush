@@ -282,6 +282,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   actionText: {fileID: 0}
+  player: {fileID: 0}
+  source: {fileID: 0}
+  selector: {fileID: 0}
+  targets: []
+  actionPointCost: 0
+  startingInitiative: 0
+  initiative: 0
+  speed: 0
+  numberOfAttacks: 0
+  damageType: 0
+  damage: 0
 --- !u!1 &6946589706446728523
 GameObject:
   m_ObjectHideFlags: 0
@@ -302,7 +313,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &244953268612698525
 Transform:
   m_ObjectHideFlags: 0
@@ -419,16 +430,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cs: {fileID: 0}
+  actionsContainer: {fileID: 0}
+  intentDisplay: {fileID: 0}
   actionPoints: 0
   actionPointsMax: 0
   takingTurn: 0
   endTurn: 0
-  t: {fileID: 5006600985836336529}
+  queuePosition: 0
   actions:
   - {fileID: 5006600985836336529}
   intendedActions: []
   performingIntendedAction: 0
   health: {fileID: 0}
+  initiative: 0
 --- !u!1 &8181192917320843205
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,12 +19,14 @@ public class Tile : MonoBehaviour
     public float targetX;
     public float targetY;
     public bool isMatched;
+    public bool isDestroyed;
 
     public bool boardHasMatch;
 
     public FindMatches findMatches;
 
     private Board board;
+    private ActionPoints ap;
     private GameObject otherTile;
 
     private int swipeDirection; // right, up, left, down
@@ -34,14 +36,31 @@ public class Tile : MonoBehaviour
     private Vector3 targetTilePosition;
     private float swipeAngle = 0;
 
-    
+    public List<TileAbility> tileAbilities;
+
+
+    public float damage;
+
+    public Match match;
+
+    private void OnEnable()
+    {
+        EventSystem.resolveMatchEffects += tryMatch;
+        EventSystem.resolveTileDestruction += tryDestroy;
+    }
+
+    private void OnDisable()
+    {
+        EventSystem.resolveMatchEffects -= tryMatch;
+        EventSystem.resolveTileDestruction -= tryDestroy;
+    }
 
     // Start is called before the first frame update
     void Awake()
     {
         board = FindObjectOfType<Board>();
+        ap = FindObjectOfType<ActionPoints>();
         findMatches = FindObjectOfType<FindMatches>();
-        
         //targetX = (int)transform.position.x;
         //targetY = (int)transform.position.y;
         //row = targetY;
@@ -56,9 +75,8 @@ public class Tile : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         //FindMatches();
-        moveable = board.PlayerCanInteract();
+        moveable = board.PlayerCanInteract() && ap.actionPoints > 0;
 
         if (isMatched == true && Input.GetKeyDown("space"))
         {
@@ -73,6 +91,7 @@ public class Tile : MonoBehaviour
             //move towards the target
             targetTilePosition = new Vector3(targetX, transform.position.y, 0);
             transform.position = Vector3.Lerp(transform.position, targetTilePosition, 0.6f);
+
             if (board.allTiles[column, row] != this.gameObject)
             {
                 board.allTiles[column, row] = this.gameObject;
@@ -102,6 +121,34 @@ public class Tile : MonoBehaviour
             targetTilePosition = new Vector3(transform.position.x, targetY, 0);
             transform.position = targetTilePosition;
         }
+    }
+
+    public void tryMatch()
+    {
+        if (isMatched && match != null)
+        {
+            OnMatched();
+        }
+    }
+
+    public void tryDestroy()
+    {
+        if (isDestroyed)
+        {
+            OnDestroyed();
+        }
+    }
+
+    public virtual void OnMatched()
+    {
+        ///putresolve match effect hereeee like dmg
+        isDestroyed = true;
+    }
+
+    public virtual void OnDestroyed()
+    {
+        board.allTiles[column, row] = null;
+        Destroy(this.gameObject);
     }
 
     public void UpdateBoard()
@@ -136,7 +183,7 @@ public class Tile : MonoBehaviour
 
         if (boardHasMatch == true)
         {
-            board.DestroyMatches();
+            StartCoroutine(board.ResolvePlayerMove());
         }
         else
         {
@@ -190,7 +237,7 @@ public class Tile : MonoBehaviour
             firstTouchPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         }
     }
-      int qq =0;
+    
     private void OnMouseUp()
     {
         if (locked == false && moveable == true)
@@ -207,9 +254,6 @@ public class Tile : MonoBehaviour
             {
                 if (secondTouchPosition.x >= boundsMin.x && secondTouchPosition.y >= boundsMin.y && secondTouchPosition.x <= boundsMax.x && secondTouchPosition.y <= boundsMax.y)
                 {
-                    qq++;
-                    Debug.Log(firstTouchPosition + " " + qq);
-                    Debug.Log(secondTouchPosition + " " + qq);
                     if ((firstTouchPosition.x != secondTouchPosition.x && firstTouchPosition.y == secondTouchPosition.y) || (firstTouchPosition.x == secondTouchPosition.x && firstTouchPosition.y != secondTouchPosition.y))
                     {
                         //Debug.Log("Swap Made");
@@ -251,7 +295,6 @@ public class Tile : MonoBehaviour
     {
         int distanceX = (int)((Mathf.Abs(firstTouchPosition.x - secondTouchPosition.x) / board.tileScale) + 0.000001f);
         int distanceY = (int)((Mathf.Abs(firstTouchPosition.y - secondTouchPosition.y) / board.tileScale) + 0.000001f);
-        Debug.Log(distanceX + " " + qq);
         //Debug.Log(distanceX + "," + distanceY);
         if (swipeAngle > -45 && swipeAngle <= 45 && column < board.width - distanceX)
         {
@@ -301,39 +344,4 @@ public class Tile : MonoBehaviour
         }
         StartCoroutine(CheckMoveCo());
     }
-
-    /*
-    public void FindMatches()
-    {
-        if (column > 0 && column < board.width - 1)
-        {
-            GameObject leftTile1 = board.allTiles[column - 1, row];
-            GameObject rightTile1 = board.allTiles[column + 1, row];
-            if (leftTile1 != null && rightTile1 != null)
-            {
-                if (leftTile1.GetComponent<Tile>().tileType.Intersect(this.gameObject.GetComponent<Tile>().tileType).Any() && rightTile1.GetComponent<Tile>().tileType.Intersect(this.gameObject.GetComponent<Tile>().tileType).Any())
-                {
-                    leftTile1.GetComponent<Tile>().isMatched = true;
-                    rightTile1.GetComponent<Tile>().isMatched = true;
-                    isMatched = true;
-                }
-            }
-        }
-
-        if (row > 0 && row < board.height - 1)
-        {
-            GameObject upTile1 = board.allTiles[column, row + 1];
-            GameObject downTile1 = board.allTiles[column, row - 1];
-            if (upTile1 != null && downTile1 != null)
-            {
-                if (upTile1.GetComponent<Tile>().tileType.Intersect(this.gameObject.GetComponent<Tile>().tileType).Any() && downTile1.GetComponent<Tile>().tileType.Intersect(this.gameObject.GetComponent<Tile>().tileType).Any())
-                {
-                    upTile1.GetComponent<Tile>().isMatched = true;
-                    downTile1.GetComponent<Tile>().isMatched = true;
-                    isMatched = true;
-                }
-            }
-        }
-    }
-    */
 }

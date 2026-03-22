@@ -8,11 +8,14 @@ public class CombatSystem : MonoBehaviour
     public static event TurnStart TopOfTurn;
     public delegate void TurnEnd();
     public static event TurnEnd BottomOfTurn;
-
+    
     public bool inCombat;
     public bool isPlayerTurn;
     public bool enemyIsTakingTurn;
     public List<GameObject> enemies; // determine enemy order and actions, display intent and rolling init. also target
+
+    private Board board;
+    
 
     // combat needs to start for it to start
     public IEnumerator StartCombat()
@@ -59,14 +62,19 @@ public class CombatSystem : MonoBehaviour
         {
             Debug.Log("end player");
             isPlayerTurn = false;
+            
             StartCoroutine(EnemyTurn());
         }
         else
         {
             Debug.Log("end enemy");
+            EventSystem.onEnemyRoundEnded();
             isPlayerTurn = true;
             enemyIsTakingTurn = false;
             enemies.Clear();
+
+            
+            EventSystem.onPlayerStartedTurn();
         }
 
         /*
@@ -122,8 +130,31 @@ public class CombatSystem : MonoBehaviour
             }
         }
 
+        SetEnemyInitiative();
         EndTurn();
         yield return null;
+    }
+
+    public void SetEnemyInitiative()
+    {
+        List<GameObject> orderedEnemies = new List<GameObject>();
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            for (int j = 0; j < orderedEnemies.Count; j++)
+            {
+                if (enemies[i].GetComponent<Enemy>().initiative > orderedEnemies[j].GetComponent<Enemy>().initiative)
+                {
+                    orderedEnemies.Insert(j, enemies[i]);
+                    break;
+                }
+            }
+            if (orderedEnemies.Count <= i)
+            {
+                orderedEnemies.Add(enemies[i]);
+            }
+        }
+
+        enemies = new List<GameObject>(orderedEnemies);
     }
 
     public void RemoveEnemyFromCurrentTurn(Enemy enemy)
@@ -170,11 +201,12 @@ public class CombatSystem : MonoBehaviour
     }
 
     // Update is called once per frame
+    
     void Update()
     {
         if (Input.GetKeyDown("p"))
         {
-            if (isPlayerTurn)
+            if (isPlayerTurn && board.PlayerCanInteract())
             {
                 EndTurn();
             }
@@ -184,5 +216,10 @@ public class CombatSystem : MonoBehaviour
         {
             StartCoroutine(StartCombat());
         }
+    }
+
+    void Start()
+    {
+        board = FindObjectOfType<Board>();
     }
 }

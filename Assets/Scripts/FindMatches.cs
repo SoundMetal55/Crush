@@ -22,6 +22,8 @@ public class FindMatches : MonoBehaviour
 
     private int qq = 0;
 
+    public GameObject matchPrefab;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -86,12 +88,27 @@ public class FindMatches : MonoBehaviour
             //Debug.Log(matchText);
         }
 
+        for (int i = 0; i < matches.Count; i++)
+        {
+            GameObject m = Instantiate(matchPrefab, new Vector3(0f, 0f, 0f), Quaternion.identity);
+            m.transform.parent = this.gameObject.transform;
+            m.GetComponent<Match>().tiles = matches[i];
+            for (int j = 0; j < matches[i].Count; j++)
+            {
+                matches[i][j].GetComponent<Tile>().match = m.GetComponent<Match>();
+                Debug.Log(m.transform.gameObject.GetComponent<Match>().tiles[j]);
+            }
+        }
         
     }
 
-    public void Score()
+
+    public void ClearMatches()
     {
-        
+        foreach (Transform child in this.transform)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     // default match. 3+ in any one direction, may share constituents. score based on total length of like match
@@ -101,104 +118,6 @@ public class FindMatches : MonoBehaviour
     }
 
     // grouping only needs to occur one time before destruction. results in a list of all matches
-
-    /*
-    private void GroupMatches()
-    {
-        int index = groupedMatches.Count - 1;
-        /*
-        while (index > 0)
-        {
-
-            int index2 = groupedMatches.Count - 2;
-
-            List<GameObject> tiles = new List<GameObject>();
-            //tiles.Clear();
-            bool match = false;
-            while (index2 > -1 && match == false)
-            {
-                tiles.Clear();
-                foreach (GameObject tile in groupedMatches[index])
-                {
-                    foreach (GameObject tile2 in groupedMatches[index2])
-                    {
-                        if (tile.GetComponent<Tile>().column == tile2.GetComponent<Tile>().column && tile.GetComponent<Tile>().row == tile2.GetComponent<Tile>().row)
-                        {
-                            match = true;
-                        }
-                        else
-                        {
-                            tiles.Add(tile);
-                        }
-                    }
-                }
-
-                if (match == true)
-                {
-                    foreach (GameObject tile in tiles)
-                    {
-                        groupedMatches[index2].Add(tile);
-                    }
-                    groupedMatches.Remove(groupedMatches[index]);
-                }
-                else
-                {
-                    index2--;
-                }
-
-            }
-
-            
-
-
-            index--;
-        }
-        
-        foreach (List<GameObject> match in groupedMatches)
-        {
-            foreach (GameObject tile in match)
-            {
-                
-                //Debug.Log(tile.gameObject.name.ToString() + " " + qq);
-            }
-            
-            //Debug.Log(match.Count().ToString() + match[0].gameObject.name.ToString() + "match");
-        }
-
-        foreach (GameObject tile in currentMatches)
-        {
-            //qq++;
-            //Debug.Log(tile.gameObject.name.ToString() + " " + qq);
-        }
-
-        
-
-        
-        int offset = 0;
-        int iteration = 0;
-        while (iteration < groupedMatches.Count - 1)
-        {
-            for (int i = groupedMatches.Count; i > 0; i--)
-            {
-                if (groupedMatches[groupedMatches.Count - iteration - 1].Intersect(groupedMatches[i - 2]) != null)
-                {
-                    foreach (GameObject tile in groupedMatches[i - 2])
-                    {
-                        if (groupedMatches[groupedMatches.Count - iteration - 1].Contains(tile) == false)
-                        {
-                            tile.Add(groupedMatches[groupedMatches.Count - iteration - 1]);
-                        }
-                    }
-                    groupedMatches.Remove(groupedMatches[i - 2]);
-                }
-            }
-
-            iteration++;
-        }
-        //group matches with shared tile
-        
-    }
-    */
 
     // refactor code to reduce redundancy
     private IEnumerator FindAllMatchesCo()

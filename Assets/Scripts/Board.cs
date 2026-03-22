@@ -21,6 +21,10 @@ public class Board : MonoBehaviour
     public GameObject[,] allTiles;
     //private BackgroundTile[,] allTiles;
 
+    public Player player;
+
+    public bool playerMoving;
+
     private FindMatches findMatches;
     private ResolveMatchEffects resolveMatchEffects;
     private CombatSystem combatSystem;
@@ -31,6 +35,7 @@ public class Board : MonoBehaviour
         SetBoardDimensions(7, 7);
         
         findMatches = FindObjectOfType<FindMatches>();
+        player = FindObjectOfType<Player>();
         resolveMatchEffects = FindObjectOfType<ResolveMatchEffects>();
         combatSystem = GameObject.Find("CombatSystem").GetComponent<CombatSystem>();
         allTiles = new GameObject[width, height];
@@ -160,32 +165,51 @@ public class Board : MonoBehaviour
         return false;
     }
 
-    private void DestroyMatchesAt(int c, int r)
+    public IEnumerator ResolvePlayerMove()
     {
-        if (allTiles[c, r].GetComponent<Tile>().isMatched)
+        //EventSystem.onPlayerStartedMove();
+        
+        StartCoroutine(ResolveMatches());
+        resolvingMatches = true;
+        while (resolvingMatches)
         {
-            findMatches.currentMatches.Remove(allTiles[c, r]);
-            Destroy(allTiles[c, r]);
-            allTiles[c, r] = null;
+            yield return new WaitForSeconds(0.1f);
         }
+        EventSystem.onPlayerFinishedMove();
     }
 
-    public void DestroyMatches()
-    {
-        resolveMatchEffects.ApplyEffects();
+    public bool resolvingMatches = false;
 
-        Debug.Log("Destroy Matches!");
-        for (int i = 0; i < width; i++)
-        {
-            for (int j = 0; j < height; j++)
-            {
-                if (allTiles[i, j] != null)
-                {
-                    DestroyMatchesAt(i, j);
-                }
-            }
-        }
-        StartCoroutine(DecreaseRowCo()); 
+    public IEnumerator ResolveMatches()
+    {
+
+        Debug.Log("Resolve Matches!");
+        //yield return new WaitForSeconds(1f);
+        //findMatches.FindAllMatches();
+        //resolveMatchEffects.ApplyEffects();
+
+        //yield return new WaitForSeconds(1f);
+
+        EventSystem.resolveMatchEffects();
+
+        yield return new WaitForSeconds(0.1f);
+
+
+        EventSystem.resolveTileDestruction();
+
+        yield return new WaitForSeconds(0.1f);
+
+        findMatches.ClearMatches();
+
+        yield return new WaitForSeconds(0.1f);
+
+        StartCoroutine(DecreaseRowCo());
+
+        yield return new WaitForSeconds(0.1f);
+
+        resolvingMatches = false;
+
+        yield return null;
     }
 
     private IEnumerator DecreaseRowCo()
@@ -239,14 +263,14 @@ public class Board : MonoBehaviour
                 {
                     Vector3 targetTilePosition = new Vector3(i * tileScale + this.gameObject.transform.position.x, j * tileScale + this.gameObject.transform.position.x, 0);
                     targetTilePosition.y += offscreenOffset;
-                    int tileType = Random.Range(0, tiles.Length);
+                    int tileType = Random.Range(0, player.tiles.Count);
 
                     if (allowSpawnedMatches == false)
                     {
                         int generations = 0;
                         while (MatchesAt(i, j, tiles[tileType]) == true && generations < 100)
                         {
-                            tileType = Random.Range(0, tiles.Length);
+                            tileType = Random.Range(0, player.tiles.Count);
                             generations++;
                         }
                     }
@@ -290,7 +314,7 @@ public class Board : MonoBehaviour
         while (MatchesOnBoard())
         {
             yield return new WaitForSeconds(0.3f);
-            DestroyMatches();
+            StartCoroutine(ResolveMatches());
         }
         yield return new WaitForSeconds(0.1f);
         currentState = GameState.move;

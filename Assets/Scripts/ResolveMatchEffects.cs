@@ -21,7 +21,7 @@ public class ResolveMatchEffects : MonoBehaviour
         matchDamage = new List<List< float >>();
         DealDamage();
     }
-
+    //make this a diffy area in each tile that can do its own effgtsaaa
     private void DealDamage()
     {
         // allow turns, only deal damage on appropriate turn
@@ -64,7 +64,7 @@ public class ResolveMatchEffects : MonoBehaviour
         {
             if (target.GetComponent<Health>() != null) // change this so target can be a mana pool or an item, not just enemy
             {
-                target.GetComponent<Health>().TakeDamage(damageType, totalDamage, player);
+                //target.GetComponent<Health>().TakeDamage(damageType, totalDamage, player);
 
             }
         }

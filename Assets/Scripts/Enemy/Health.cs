@@ -40,11 +40,14 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damageType, float damage, GameObject source)// , GameObject source) // add damage type, source of damage
+    public float TakeDamage(int damageType, float damage, GameObject source)// , GameObject source) // add damage type, source of damage
     {
-        health -= damage;
+        float damageTaken;
+        damageTaken = damage;
+        health -= damageTaken;
+        return damageTaken;
         //Debug.Log(this.transform.GetComponent<Puck>().puckType.ToString() + " took " + damage + " damage from " + source.transform.GetComponent<Puck>().puckType.ToString() + "! (" + health + "/" + maxHealth + ")");
-        Debug.Log(this.transform.gameObject.name + " took " + damage + "! (" + health + "/" + maxHealth + ")");
+        //Debug.Log(this.transform.gameObject.name + " took " + damage + "! (" + health + "/" + maxHealth + ")");
 
     }
 
