@@ -74,7 +74,7 @@ public class CombatSystem : MonoBehaviour
             enemies.Clear();
 
             
-            EventSystem.onPlayerStartedTurn();
+            EventSystem.onPlayerRoundStarted();
         }
 
         /*

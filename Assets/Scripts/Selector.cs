@@ -64,7 +64,7 @@ public class Selector : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0) && hoveredObject != null)
         {
-            if (hoveredObject.tag == "Enemy")
+            if (hoveredObject.GetComponent<Health>() != null)
             {
                 targettedObject = hoveredObject;
             }
@@ -129,8 +129,8 @@ public class Selector : MonoBehaviour
         }
         if (selectedObject.GetComponent<Tile>() != null)
         {
-            infoPanelHeader.text = selectedObject.name.ToString();
-            infoPanelBody.text = selectedObject.name.ToString();
+            infoPanelHeader.text = selectedObject.GetComponent<Tile>().name.ToString();
+            infoPanelBody.text = selectedObject.GetComponent<Tile>().name.ToString();
         }
         if (selectedObject.GetComponent<Health>() != null)
         {

@@ -11,11 +11,12 @@ GameObject:
   - component: {fileID: 5916799602399782749}
   - component: {fileID: 6760207561902726851}
   - component: {fileID: 7510666528426750463}
-  - component: {fileID: -2049383053996434817}
-  - component: {fileID: 2074637607921209219}
+  - component: {fileID: -744990521867707515}
+  - component: {fileID: -9061545592808373752}
+  - component: {fileID: -3187812788434947391}
   m_Layer: 0
-  m_Name: Frei
-  m_TagString: Frei Tile
+  m_Name: exo
+  m_TagString: Agi Tile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fc27544205931ae4d8fe579ecbdcc03d, type: 2}
+  - {fileID: 2100000, guid: fc638f415dc351a408939838093cf51f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -85,7 +86,7 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &-2049383053996434817
+--- !u!114 &-744990521867707515
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -97,8 +98,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242bf81369db5104bb2b6b76793fd6e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tileType:
-  - frei
+  moveable: 0
+  locked: 0
+  tileType: []
   powerTile: {fileID: 0}
   tileLevel: 0
   column: 0
@@ -108,9 +110,15 @@ MonoBehaviour:
   targetX: 0
   targetY: 0
   isMatched: 0
+  isDestroyed: 0
   boardHasMatch: 0
   findMatches: {fileID: 0}
---- !u!65 &2074637607921209219
+  tileAbilities:
+  - {fileID: -3187812788434947391}
+  destroyed: 0
+  damage: 0
+  match: {fileID: 0}
+--- !u!65 &-9061545592808373752
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -131,3 +139,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-3187812788434947391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986453513724908881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce40502e1aee1f346858761f472c5e7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tile: {fileID: 0}
+  abilityType: 1
+  damage: 3

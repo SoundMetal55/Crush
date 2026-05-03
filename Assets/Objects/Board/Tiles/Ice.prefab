@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 5916799602399782749}
   - component: {fileID: 6760207561902726851}
   - component: {fileID: 7510666528426750463}
-  - component: {fileID: -744990521867707515}
-  - component: {fileID: -9061545592808373752}
-  - component: {fileID: -3187812788434947391}
+  - component: {fileID: -2049383053996434817}
+  - component: {fileID: 2074637607921209219}
+  - component: {fileID: 830535597251678308}
   m_Layer: 0
-  m_Name: Agi
-  m_TagString: Agi Tile
+  m_Name: Ice
+  m_TagString: Frei Tile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -64,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fc638f415dc351a408939838093cf51f, type: 2}
+  - {fileID: 2100000, guid: fc27544205931ae4d8fe579ecbdcc03d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -86,7 +86,7 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &-744990521867707515
+--- !u!114 &-2049383053996434817
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,9 +98,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 242bf81369db5104bb2b6b76793fd6e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  name: 
+  description: 
   moveable: 0
   locked: 0
-  tileType: []
+  tileType:
+  - frei
   powerTile: {fileID: 0}
   tileLevel: 0
   column: 0
@@ -113,12 +116,10 @@ MonoBehaviour:
   isDestroyed: 0
   boardHasMatch: 0
   findMatches: {fileID: 0}
-  tileAbilities:
-  - {fileID: -3187812788434947391}
-  destroyed: 0
+  tileAbilities: []
   damage: 0
   match: {fileID: 0}
---- !u!65 &-9061545592808373752
+--- !u!65 &2074637607921209219
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -139,7 +140,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-3187812788434947391
+--- !u!114 &830535597251678308
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -148,9 +149,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1986453513724908881}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce40502e1aee1f346858761f472c5e7c, type: 3}
+  m_Script: {fileID: 11500000, guid: 4b4728ec57e780c40ae18ed9578e0a38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   tile: {fileID: 0}
   abilityType: 1
-  damage: 3
+  overhealth: 3
+  overhealthType: 0

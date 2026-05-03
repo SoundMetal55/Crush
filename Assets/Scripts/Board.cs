@@ -170,12 +170,20 @@ public class Board : MonoBehaviour
         //EventSystem.onPlayerStartedMove();
         
         StartCoroutine(ResolveMatches());
+        EventSystem.onPlayerFinishedMove();
+
+        /*
         resolvingMatches = true;
         while (resolvingMatches)
         {
             yield return new WaitForSeconds(0.1f);
+            //resolvingMatches = false;
         }
+
+        Debug.Log("fin");
         EventSystem.onPlayerFinishedMove();
+        */
+        yield return null;
     }
 
     public bool resolvingMatches = false;

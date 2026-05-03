@@ -13,13 +13,13 @@ public class ActionPoints : MonoBehaviour
     private void OnEnable()
     {
         EventSystem.onPlayerFinishedMove += UseAction;
-        EventSystem.onPlayerStartedTurn += RefreshActionPoints;
+        EventSystem.onPlayerRoundStarted += RefreshActionPoints;
     }
 
     private void OnDisable()
     {
         EventSystem.onPlayerFinishedMove -= UseAction;
-        EventSystem.onPlayerStartedTurn -= RefreshActionPoints;
+        EventSystem.onPlayerRoundStarted -= RefreshActionPoints;
     }
 
     // Start is called before the first frame update

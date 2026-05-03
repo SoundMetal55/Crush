@@ -11,8 +11,8 @@ public class EventSystem : MonoBehaviour
     public delegate void OnPlayerFinishedMove();
     public static OnPlayerFinishedMove onPlayerFinishedMove;
 
-    public delegate void OnPlayerStartedTurn();
-    public static OnPlayerStartedTurn onPlayerStartedTurn;
+    public delegate void OnPlayerRoundStarted();
+    public static OnPlayerRoundStarted onPlayerRoundStarted;
 
     public delegate void ResolveMatchEffects();
     public static ResolveMatchEffects resolveMatchEffects;

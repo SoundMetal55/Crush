@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class Tile : MonoBehaviour
 {
+    [Header("Display Variables")]
+    public string name;
+    public string description;
+
     [Header("Board Variables")]
     public bool moveable; //can not be moved unless player has initiative
     public bool locked; //can not be moved
